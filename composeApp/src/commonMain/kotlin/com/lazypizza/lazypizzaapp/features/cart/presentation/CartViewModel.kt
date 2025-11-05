@@ -21,6 +21,7 @@ class CartViewModel : ViewModel() {
 
                 _cartState.update { currentState ->
 
+                    // FEEDBACK: Could read a bit nicer with filterIsInstance
                     val existingIdenticalItem = currentState.items.find {
                         it.id == productToAdd.id && (it as? Product.Pizza)?.toppings == (productToAdd as? Product.Pizza)?.toppings
                     }

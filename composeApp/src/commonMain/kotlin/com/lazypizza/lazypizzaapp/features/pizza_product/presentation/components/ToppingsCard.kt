@@ -41,6 +41,7 @@ fun ToppingsCard(
     increaseClick: () -> Unit,
     decreaseClick: () -> Unit,
 ) {
+    // FEEDBACK: Better moved to ViewModel
     var isAddedCart by rememberSaveable { mutableStateOf(false) }
     var count by rememberSaveable { mutableStateOf(1) }
 

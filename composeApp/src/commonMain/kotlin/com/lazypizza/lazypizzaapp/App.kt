@@ -98,6 +98,7 @@ fun App() {
     }
 */
 
+    // FEEDBACK: Looks like logic that could be put in a ViewModel
     LaunchedEffect(cartState.items.sumOf { it.quantity }) {
         val cartItemIndex = navItems.indexOfFirst { it.screen == LazyPizzaScreen.Cart }
         if (cartItemIndex != -1) {

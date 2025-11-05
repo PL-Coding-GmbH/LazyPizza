@@ -9,6 +9,7 @@ sealed class Product {
     abstract val price: Double
     abstract val category: ProductCategory
     abstract val imageUrl: String
+    // FEEDBACK: IMO not the right design decision
     abstract val quantity: Int
     abstract val cartItemId: String
 
@@ -29,6 +30,7 @@ sealed class Product {
     ) : Product() {
         override val category: ProductCategory = ProductCategory.PIZZA
 
+        // FEEDBACK: Does this really make things easier?
         override fun copyNewQuantity(newQuantity: Int): Product {
             return this.copy(quantity = newQuantity)
         }

@@ -36,6 +36,7 @@ import com.lazypizza.lazypizzaapp.features.cart.presentation.CartViewModel
 import com.lazypizza.lazypizzaapp.features.product_catalog.domain.Product
 import com.lazypizza.lazypizzaapp.features.product_catalog.presentation.MainProductCatalogViewModel
 
+// FEEDBACK: Could be split up to support preview
 @Composable
 fun ProductDetailScreen(
     product: Product,

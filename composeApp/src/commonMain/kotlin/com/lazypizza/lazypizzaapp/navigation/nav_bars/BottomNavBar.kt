@@ -35,6 +35,7 @@ fun BottomNavBar(
         items.forEach { item ->
             NavigationRailItem(
                 onClick = {
+                    // FEEDBACK: Bubble up to NavHost
                     navHostController.navigate(item.screen) {
                         popUpTo(0)
                     }

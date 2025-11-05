@@ -21,6 +21,8 @@ import kotlinx.coroutines.launch
 class MainProductCatalogViewModel() : ViewModel() {
 
     private var hasLoadedInitialData = false
+
+    // FEEDBACK: Tight coupling between data and presentation, no DI performed
     private var database: FirebaseDatabase =
         Firebase.database("https://lazypizza-1999a-default-rtdb.europe-west1.firebasedatabase.app/")
     private val _state = MutableStateFlow(MainProductCatalogState())
@@ -50,6 +52,7 @@ class MainProductCatalogViewModel() : ViewModel() {
 
 
     fun loadToppings(toppings: List<Product>) {
+        // FEEDBACK: No copy?
         _toppingsState.value = ToppingsState(toppings = toppings)
     }
 
@@ -108,6 +111,7 @@ class MainProductCatalogViewModel() : ViewModel() {
     private fun getRemoteData() {
         println("Starting Firebase connection test...")
         viewModelScope.launch {
+            // FEEDBACK: Try catch is pointless here
             try {
                 println("About to call first()...")
 
